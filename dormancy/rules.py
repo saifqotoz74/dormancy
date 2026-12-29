@@ -26,6 +26,7 @@ RULES = {
         },
         "filing": {
             "deadline": "10-31",
+            "year_offset": 0,
             "note": "General holders file a Notice Report and then a Remit Report on the cycles published each year; "
                     "the cycle is keyed to the holder's fiscal year end, not the calendar year.",
         },
@@ -48,6 +49,7 @@ RULES = {
         },
         "filing": {
             "deadline": "11-01",
+            "year_offset": 0,
             "note": "Annual report due before November 1 for property that reached dormancy as of the prior June 30.",
         },
         "due_diligence": {
@@ -69,6 +71,7 @@ RULES = {
         },
         "filing": {
             "deadline": "04-30",
+            "year_offset": 1,
             "note": "Florida is not a November filing state: reports are due by April 30 for property that reached dormancy "
                     "during the prior calendar year.",
         },

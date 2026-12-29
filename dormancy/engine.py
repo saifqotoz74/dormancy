@@ -62,8 +62,11 @@ def assess(item: dict, today: date | None = None) -> dict:
     result["dormancy_date"] = dormant_on.isoformat()
 
     filing_mmdd = rule["filing"]["deadline"]
-    # The first filing deadline that falls on or after the dormancy date.
-    due = _deadline(dormant_on.year, filing_mmdd)
+    offset = int(rule["filing"].get("year_offset", 0))
+    # The filing deadline for the year in which the property is reported.
+    # Florida reports property that reached dormancy in the prior calendar year,
+    # so its deadline sits one year after the dormancy date.
+    due = _deadline(dormant_on.year + offset, filing_mmdd)
     if due < dormant_on:
         due = _deadline(dormant_on.year + 1, filing_mmdd)
     result["report_due"] = due.isoformat()

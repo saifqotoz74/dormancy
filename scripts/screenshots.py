@@ -1,7 +1,7 @@
 import sys, time, urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-PORT = sys.argv[1] if len(sys.argv) > 1 else "8014"
+PORT = sys.argv[1] if len(sys.argv) > 1 else "8015"
 BASE = f"http://127.0.0.1:{PORT}"
 OUT = Path("docs/screenshots"); OUT.mkdir(parents=True, exist_ok=True)
 PAGES = [("overview", "/#/overview"), ("items", "/#/items"), ("letters", "/#/letters"), ("rules", "/#/rules")]
